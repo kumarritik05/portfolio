@@ -23,6 +23,18 @@
       "description": "A visual representation of an automated pipeline or workflow.",
       "imageUrl": "https://images.unsplash.com/photo-1684687975746-576a0f8412ee?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxhdXRvbWF0aW9uJTIwcGlwZWxpbmV8ZW58MHx8fHwxNzY3MDIyNTcwfDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "automation pipeline"
+    },
+    {
+      "id": "google-logo",
+      "description": "The official logo for Google.",
+      "imageUrl": "https://images.unsplash.com/photo-1678483790053-71367bc7a02c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxHb29nbGUlMjBsb2dvfGVufDB8fHx8MTc2NjkwMTg4MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "Google logo"
+    },
+    {
+      "id": "ibm-logo",
+      "description": "The official logo for IBM.",
+      "imageUrl": "https://images.unsplash.com/photo-1562705121-e624542c7b9b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxJQk0lMjBsb2dvfGVufDB8fHx8MTc2NzAyMzMzMnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "IBM logo"
     }
   ]
 }

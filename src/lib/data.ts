@@ -1,4 +1,4 @@
-import type { Project, SkillCategory } from '@/lib/types';
+import type { Project, SkillCategory, Certification } from '@/lib/types';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Code, Database, BarChart, Cpu, Share2, Layers } from 'lucide-react';
 
@@ -81,5 +81,24 @@ export const skills: SkillCategory[] = [
       { name: 'Flask / Django', level: 75, icon: Share2 },
       { name: 'Tailwind CSS', level: 90, icon: Layers },
     ],
+  },
+];
+
+export const certifications: Certification[] = [
+  {
+    id: 1,
+    title: 'Google Advanced Data Analytics',
+    issuer: 'Google',
+    issueDate: 'Jan 2024',
+    logo: findImage('google-logo'),
+    credentialUrl: '#',
+  },
+  {
+    id: 2,
+    title: 'IBM AI Engineering Professional',
+    issuer: 'IBM',
+    issueDate: 'Dec 2023',
+    logo: findImage('ibm-logo'),
+    credentialUrl: '#',
   },
 ];

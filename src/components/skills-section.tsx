@@ -3,8 +3,9 @@
 import React from 'react';
 import { skills } from '@/lib/data';
 import { Card, CardContent } from '@/components/ui/card';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { motion } from 'framer-motion';
+import { Button } from './ui/button';
+import { Badge } from './ui/badge';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -12,6 +13,7 @@ const containerVariants = {
     opacity: 1,
     transition: {
       staggerChildren: 0.1,
+      delayChildren: 0.2,
     },
   },
 };
@@ -29,50 +31,54 @@ const itemVariants = {
 };
 
 export function SkillsSection() {
-  const [activeTab, setActiveTab] = React.useState(skills[0].category);
-
   return (
     <section id="skills" className="py-20 md:py-24">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 animate-in fade-in-0 zoom-in-95 duration-700 delay-200">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-headline font-bold text-primary">Technical Skills</h2>
-          <p className="text-lg text-muted-foreground mt-2">A glimpse into my toolbox.</p>
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-16">
+          <h2 className="text-3xl md:text-4xl font-headline font-bold text-primary">
+            My Technical Arsenal
+          </h2>
+          <p className="text-lg text-muted-foreground mt-3 max-w-2xl mx-auto">
+            A curated collection of technologies I'm proficient in, constantly learning and growing.
+          </p>
         </div>
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-            <TabsList className="grid w-full grid-cols-1 md:grid-cols-3 mx-auto max-w-2xl">
-                {skills.map((skillCategory) => (
-                    <TabsTrigger key={skillCategory.category} value={skillCategory.category}>
-                        {skillCategory.category}
-                    </TabsTrigger>
-                ))}
-            </TabsList>
-
-            {skills.map((skillCategory) => (
-                <TabsContent key={skillCategory.category} value={skillCategory.category}>
-                    <motion.div
-                        key={activeTab} // re-trigger animation when tab changes
-                        variants={containerVariants}
-                        initial="hidden"
-                        animate="visible"
-                        className="mt-10 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6"
-                    >
-                    {skillCategory.skills.map((skill) => {
+        
+        <motion.div 
+          className="space-y-12"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          variants={containerVariants}
+        >
+          {skills.map((skillCategory) => {
+            const CategoryIcon = skillCategory.skills[0]?.icon;
+            return (
+              <motion.div key={skillCategory.category} variants={itemVariants}>
+                <Card className="overflow-hidden bg-card/50 border-2 border-primary/10 shadow-lg">
+                  <CardContent className="p-6">
+                    <h3 className="text-xl md:text-2xl font-headline font-semibold text-primary mb-6 flex items-center gap-3">
+                       {CategoryIcon && <CategoryIcon className="h-6 w-6 text-accent" />} 
+                      {skillCategory.category}
+                    </h3>
+                    <div className="flex flex-wrap gap-3">
+                      {skillCategory.skills.map((skill) => {
                         const Icon = skill.icon;
                         return (
-                        <motion.div key={skill.name} variants={itemVariants}>
-                            <Card className="group flex flex-col items-center justify-center p-4 h-full text-center transition-all duration-300 hover:bg-accent/20 hover:-translate-y-2">
-                            <CardContent className="flex flex-col items-center justify-center p-0 gap-3">
-                                {Icon && <Icon className="h-10 w-10 text-accent transition-transform duration-300 group-hover:scale-110" />}
-                                <span className="text-sm font-medium text-foreground">{skill.name}</span>
-                            </CardContent>
-                            </Card>
-                        </motion.div>
+                          <div key={skill.name}>
+                             <Badge variant="secondary" className="text-base font-medium px-4 py-2 flex items-center gap-2 border-transparent transition-all hover:bg-accent/20 hover:border-accent/50">
+                                {Icon && <Icon className="h-4 w-4" />}
+                                {skill.name}
+                              </Badge>
+                          </div>
                         );
-                    })}
-                    </motion.div>
-                </TabsContent>
-            ))}
-        </Tabs>
+                      })}
+                    </div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            );
+          })}
+        </motion.div>
       </div>
     </section>
   );
