@@ -4,7 +4,6 @@ import React from 'react';
 import { skills } from '@/lib/data';
 import { Card, CardContent } from '@/components/ui/card';
 import { motion } from 'framer-motion';
-import { Button } from './ui/button';
 import { Badge } from './ui/badge';
 
 const containerVariants = {
@@ -34,14 +33,20 @@ export function SkillsSection() {
   return (
     <section id="skills" className="py-20 md:py-24">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-headline font-bold text-primary">
+        <motion.div 
+            className="text-center mb-16"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{ duration: 0.5 }}
+        >
+          <h2 className="text-3xl md:text-4xl font-headline font-bold text-foreground">
             My Technical Arsenal
           </h2>
           <p className="text-lg text-muted-foreground mt-3 max-w-2xl mx-auto">
             A curated collection of technologies I'm proficient in, constantly learning and growing.
           </p>
-        </div>
+        </motion.div>
         
         <motion.div 
           className="space-y-12"
@@ -54,22 +59,26 @@ export function SkillsSection() {
             const CategoryIcon = skillCategory.skills[0]?.icon;
             return (
               <motion.div key={skillCategory.category} variants={itemVariants}>
-                <Card className="overflow-hidden bg-card/50 border-2 border-primary/10 shadow-lg">
+                <Card className="overflow-hidden bg-card/60 backdrop-blur-sm border-primary/20 shadow-lg card-shine">
                   <CardContent className="p-6">
-                    <h3 className="text-xl md:text-2xl font-headline font-semibold text-primary mb-6 flex items-center gap-3">
-                       {CategoryIcon && <CategoryIcon className="h-6 w-6 text-accent" />} 
+                    <h3 className="text-xl md:text-2xl font-headline font-semibold text-foreground mb-6 flex items-center gap-3">
+                       {CategoryIcon && <CategoryIcon className="h-6 w-6 text-primary" />} 
                       {skillCategory.category}
                     </h3>
                     <div className="flex flex-wrap gap-3">
                       {skillCategory.skills.map((skill) => {
                         const Icon = skill.icon;
                         return (
-                          <div key={skill.name}>
-                             <Badge variant="secondary" className="text-base font-medium px-4 py-2 flex items-center gap-2 border-transparent transition-all hover:bg-accent/20 hover:border-accent/50">
+                          <motion.div 
+                            key={skill.name}
+                            whileHover={{ scale: 1.05, y: -5 }}
+                            transition={{ type: "spring", stiffness: 300 }}
+                          >
+                             <Badge variant="secondary" className="text-base font-medium px-4 py-2 flex items-center gap-2 border-transparent transition-all bg-secondary/70 hover:bg-primary/20 hover:border-primary/50 hover:text-primary-foreground">
                                 {Icon && <Icon className="h-4 w-4" />}
                                 {skill.name}
                               </Badge>
-                          </div>
+                          </motion.div>
                         );
                       })}
                     </div>

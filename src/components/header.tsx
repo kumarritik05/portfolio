@@ -20,11 +20,11 @@ export function Header() {
   }, []);
 
   return (
-    <header className={`sticky top-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-background/80 backdrop-blur-sm border-b' : 'bg-transparent'}`}>
+    <header className={`sticky top-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-background/80 backdrop-blur-lg border-b border-white/10' : 'bg-transparent'}`}>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          <Link href="/" className="flex items-center gap-2 text-xl font-bold font-headline text-primary hover:text-accent transition-colors">
-            <Code className="h-6 w-6 text-accent" />
+          <Link href="/" className="flex items-center gap-2 text-xl font-bold font-headline text-foreground hover:text-primary transition-colors">
+            <Code className="h-6 w-6 text-primary" />
             <span>Ritik's Agilefolio</span>
           </Link>
           <nav className="flex items-center gap-4">
